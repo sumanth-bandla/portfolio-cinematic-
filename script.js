@@ -71,18 +71,23 @@ dialog.addEventListener('click', (event) => {
 dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
 
 const subject = document.querySelector('.portrait-motion');
+let subjectScrollStart = 0;
 let subjectScrollEnd = 1;
 let scrubFrame = 0;
 
 const measureSubjectRange = () => {
-  subjectScrollEnd = Math.max(1, window.scrollY + subject.getBoundingClientRect().bottom);
+  const rect = subject.getBoundingClientRect();
+  const subjectTop = window.scrollY + rect.top;
+  const scrollTravel = Math.max(1, Math.min(rect.height * 0.5, window.innerHeight * 0.35));
+  subjectScrollStart = Math.max(0, subjectTop - window.innerHeight * 0.28);
+  subjectScrollEnd = subjectScrollStart + scrollTravel;
 };
 
 const scrubSubject = () => {
   scrubFrame = 0;
   if (subject.readyState < HTMLMediaElement.HAVE_METADATA || !Number.isFinite(subject.duration)) return;
 
-  const progress = Math.max(0, Math.min(window.scrollY / subjectScrollEnd, 1));
+  const progress = Math.max(0, Math.min((window.scrollY - subjectScrollStart) / (subjectScrollEnd - subjectScrollStart), 1));
   const targetTime = progress * subject.duration;
   if (Math.abs(subject.currentTime - targetTime) > 1 / 60) subject.currentTime = targetTime;
 };
