@@ -17,7 +17,7 @@ Then open `http://localhost:8000`.
 - Replace `media/sumanth-portrait.jpg` or the two MP4s in `media/` if you want different portrait footage.
 - Add confirmed contact and social URLs in `index.html` when you have them. The contact button currently opens a new email draft without filling in a recipient.
 - Add live project links to the project cards once those repositories or demos are ready.
-- The project descriptions are presented as concepts based on the supplied portfolio brief.
+- Project descriptions and statuses reflect the supplied portfolio brief. Planned AEGIS X features are labeled as planned; MediVision AI is identified as under development and not clinically validated.
 
 ## GitHub Pages
 

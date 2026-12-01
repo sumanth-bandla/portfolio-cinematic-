@@ -1,25 +1,48 @@
 const projectDetails = {
   aegis: {
-    kicker: '01 — INTELLIGENCE / AI',
+    kicker: '01 — AI / DATA INVESTIGATION',
     title: 'AEGIS X',
-    description: 'An AI-powered data investigation agent concept focused on connecting information across sources, surfacing useful signals, and helping people move from complex data to informed next steps.',
-    tags: ['Artificial intelligence', 'Data investigation', 'Agent systems'],
+    description: 'An open AI data-investigation agent project. Gemini 2.5 Flash and Google AI Studio are listed in the project brief. CSV and GitHub Raw inputs, evidence IDs and fingerprints, and investigation scoring are described as planned directions; this portfolio does not claim that each feature is live.',
+    tags: ['Gemini 2.5 Flash', 'Google AI Studio', 'Planned features'],
+    link: 'https://aegis-x-iota.vercel.app/',
   },
   medivision: {
-    kicker: '02 — HEALTHCARE / COMPUTER VISION',
+    kicker: '02 — MEDICAL IMAGING / RESEARCH',
     title: 'MediVision AI',
-    description: 'A medical image analysis interface concept exploring how computer vision can support clearer, more approachable imaging workflows. The visual is a portfolio concept, not a clinical diagnostic tool.',
-    tags: ['AI for good', 'Medical imaging', 'Computer vision'],
+    description: 'Under development as an educational and research project. Planned work includes X-ray and MRI image classification, ResNet50 and VGG16 comparison, a custom CNN, preprocessing, augmentation, dataset imbalance handling, Python development, and Supabase authentication. It is not clinically validated and is not a diagnostic system.',
+    tags: ['Under development', 'Educational research', 'Not clinically validated'],
   },
   kkps: {
-    kicker: '03 — DIGITAL EXPERIENCE / TRAVEL',
+    kicker: '03 — TRAVEL / WEB FRONTEND',
     title: 'KKPS Travels',
-    description: 'A travel platform concept shaped around discovery, inviting people to explore destinations and imagine their next journey through a warm, editorial web experience.',
-    tags: ['Web experience', 'Travel', 'Product concept'],
+    description: 'A travel marketplace and website concept. The frontend has been developed with HTML, CSS and JavaScript, including a local admin frontend. Backend integration is pending.',
+    tags: ['Frontend developed', 'Backend pending', 'Travel'],
+  },
+  resqai: {
+    kicker: '04 — REACT / MAPPING',
+    title: 'ResQAI',
+    description: 'An experimental project built with React, TypeScript, Vite, Supabase and OpenStreetMap.',
+    tags: ['Experimental', 'React', 'OpenStreetMap'],
+  },
+  truthlens: {
+    kicker: '05 — AI / EXPLORATION',
+    title: 'TruthLens',
+    description: 'An AI-assisted experimental project exploring Ollama and Gemini. Its specific capabilities are not described as complete here.',
+    tags: ['Experimental', 'Ollama', 'Gemini'],
   },
 };
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+const aegisState = document.querySelector('.visual-topline .live-dot')?.parentElement;
+if (aegisState) aegisState.textContent = 'CONCEPT PREVIEW';
+const aegisHeading = document.querySelector('.dashboard-heading > .mono');
+if (aegisHeading) aegisHeading.textContent = 'AI DATA INVESTIGATION / CONCEPT';
+document.querySelector('.dash-pill')?.remove();
+const medivisionLabel = document.querySelector('.scan-label > span:first-child');
+if (medivisionLabel) medivisionLabel.textContent = 'MV / EDUCATIONAL RESEARCH';
+const medivisionFooter = document.querySelector('.medi-footer span:last-child');
+if (medivisionFooter) medivisionFooter.textContent = 'NOT CLINICALLY VALIDATED';
 
 const menuButton = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('.mobile-nav');
@@ -47,6 +70,9 @@ document.querySelectorAll('.project-card').forEach((card) => {
     document.querySelector('#dialog-kicker').textContent = project.kicker;
     document.querySelector('#dialog-title').textContent = project.title;
     document.querySelector('#dialog-description').textContent = project.description;
+    const projectLink = document.querySelector('#dialog-project-link');
+    projectLink.hidden = !project.link;
+    projectLink.href = project.link || '#';
     const tags = document.querySelector('#dialog-tags');
     tags.replaceChildren(...project.tags.map((tag) => {
       const item = document.createElement('span');
