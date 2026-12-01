@@ -44,12 +44,17 @@ contactForm.addEventListener('submit', async (event) => {
   contactFormStatus.textContent = 'Sending…';
   contactFormStatus.dataset.state = 'pending';
   try {
-    const response = await fetch('/api/contact', {
+    const response = await fetch('api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(formData),
     });
-    const result = await response.json();
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error('The Python backend is not connected. Run this portfolio with python app.py to enable messages.');
+    }
     if (!response.ok) throw new Error(result.error || 'The message could not be sent.');
     contactForm.reset();
     contactFormStatus.textContent = result.message;
