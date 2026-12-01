@@ -80,7 +80,7 @@ dialog.addEventListener('click', (event) => {
 dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
 
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelectorAll('.site-film, .journey-photo video').forEach((video) => {
+document.querySelectorAll('.portrait-motion, .journey-photo video').forEach((video) => {
   video.addEventListener('canplay', () => video.classList.add('ready'), { once: true });
   video.addEventListener('error', () => video.classList.remove('ready'));
   if (motionPreference.matches) {
@@ -88,34 +88,3 @@ document.querySelectorAll('.site-film, .journey-photo video').forEach((video) =>
     video.pause();
   }
 });
-
-const siteFilm = document.querySelector('.site-film');
-if (!motionPreference.matches) {
-  let currentProgress = 0;
-  let targetProgress = 0;
-  let filmFrame = 0;
-
-  const animateFilm = () => {
-    currentProgress += (targetProgress - currentProgress) * 0.08;
-    siteFilm.style.setProperty('--film-x', `${((currentProgress - 0.5) * 30).toFixed(2)}px`);
-    siteFilm.style.setProperty('--film-y', `${((currentProgress - 0.5) * 46).toFixed(2)}px`);
-    siteFilm.style.setProperty('--film-scale', (1.07 + currentProgress * 0.06).toFixed(3));
-
-    if (Math.abs(targetProgress - currentProgress) > 0.001) {
-      filmFrame = requestAnimationFrame(animateFilm);
-    } else {
-      currentProgress = targetProgress;
-      filmFrame = 0;
-    }
-  };
-
-  const updateFilmTarget = () => {
-    const scrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    targetProgress = Math.max(0, Math.min(window.scrollY / scrollRange, 1));
-    if (!filmFrame) filmFrame = requestAnimationFrame(animateFilm);
-  };
-
-  window.addEventListener('scroll', updateFilmTarget, { passive: true });
-  window.addEventListener('resize', updateFilmTarget);
-  updateFilmTarget();
-}
