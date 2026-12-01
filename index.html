@@ -12,9 +12,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=head-turn-scroll-1" />
+    <link rel="stylesheet" href="styles.css?v=scroll-films-2" />
   </head>
   <body>
+    <video class="scroll-film scroll-film-head" src="media/subject-turning.mp4" muted preload="auto" playsinline poster="media/sumanth-portrait.jpg" aria-hidden="true"></video>
+    <video class="scroll-film scroll-film-pan" src="media/camera-panning.mp4" muted preload="auto" playsinline poster="media/sumanth-portrait.jpg" aria-hidden="true"></video>
     <header class="site-header" id="top">
       <a class="wordmark" href="#top" aria-label="Bandla Sumanth home"><span class="wordmark-mark">B<span>.</span></span><span class="wordmark-name">BANDLA SUMANTH</span></a>
       <nav class="desktop-nav" aria-label="Main navigation">
@@ -39,7 +41,7 @@
         <div class="hero-visual">
           <div class="portrait-orbit orbit-outer" aria-hidden="true"><span class="orbit-point"></span></div><div class="portrait-orbit orbit-inner" aria-hidden="true"></div>
           <div class="portrait-card">
-            <div class="portrait-image"><img class="portrait-still" src="media/sumanth-portrait.jpg" alt="Portrait of Bandla Sumanth" fetchpriority="high" /><video class="portrait-motion" src="media/subject-turning.mp4" muted preload="auto" playsinline poster="media/sumanth-portrait.jpg" aria-hidden="true"></video></div>
+            <div class="portrait-image"><img class="portrait-still" src="media/sumanth-portrait.jpg" alt="Portrait of Bandla Sumanth" fetchpriority="high" /></div>
             <div class="portrait-caption"><span class="caption-index">01 / 04</span><span class="caption-name">THE PERSON BEHIND THE DATA</span></div>
             <div class="portrait-side-label mono">ANALYZE · IMAGINE · BUILD</div>
           </div>
@@ -106,6 +108,6 @@
     <footer class="site-footer"><span>© <span id="year"></span> BANDLA SUMANTH</span><span>MADE WITH CURIOSITY <i>✳</i></span><span>DESIGNED TO KEEP GROWING</span></footer>
 
     <dialog class="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close project details">×</button><span class="dialog-kicker mono" id="dialog-kicker"></span><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-tags" id="dialog-tags"></div><div class="dialog-foot mono"><span>PERSONAL PROJECT CONCEPT</span><span>DETAILS CAN GROW WITH THE PROJECT ↗</span></div></dialog>
-    <script src="script.js?v=head-turn-scroll-1" defer></script>
+    <script src="script.js?v=scroll-films-2" defer></script>
   </body>
 </html>

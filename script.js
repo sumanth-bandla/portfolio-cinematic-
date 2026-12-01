@@ -70,46 +70,56 @@ dialog.addEventListener('click', (event) => {
 });
 dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
 
-const subject = document.querySelector('.portrait-motion');
-let subjectScrollStart = 0;
-let subjectScrollEnd = 1;
-let scrubFrame = 0;
+const headFilm = document.querySelector('.scroll-film-head');
+const panFilm = document.querySelector('.scroll-film-pan');
+let pageScrollRange = 1;
+let filmFrame = 0;
 
-const measureSubjectRange = () => {
-  const rect = subject.getBoundingClientRect();
-  const subjectTop = window.scrollY + rect.top;
-  const scrollTravel = Math.max(1, Math.min(rect.height * 0.5, window.innerHeight * 0.35));
-  subjectScrollStart = Math.max(0, subjectTop - window.innerHeight * 0.28);
-  subjectScrollEnd = subjectScrollStart + scrollTravel;
+const clampProgress = (value) => Math.max(0, Math.min(value, 1));
+const smoothCrossfade = (value) => {
+  const progress = clampProgress(value);
+  return progress * progress * (3 - 2 * progress);
 };
 
-const scrubSubject = () => {
-  scrubFrame = 0;
-  if (subject.readyState < HTMLMediaElement.HAVE_METADATA || !Number.isFinite(subject.duration)) return;
-
-  const progress = Math.max(0, Math.min((window.scrollY - subjectScrollStart) / (subjectScrollEnd - subjectScrollStart), 1));
-  const targetTime = progress * subject.duration;
-  if (Math.abs(subject.currentTime - targetTime) > 1 / 60) subject.currentTime = targetTime;
+const measurePageScroll = () => {
+  pageScrollRange = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 };
 
-const queueSubjectScrub = () => {
-  if (!scrubFrame) scrubFrame = requestAnimationFrame(scrubSubject);
+const seekFilm = (video, progress) => {
+  if (video.readyState < HTMLMediaElement.HAVE_METADATA || !Number.isFinite(video.duration)) return;
+  const targetTime = clampProgress(progress) * video.duration;
+  if (Math.abs(video.currentTime - targetTime) > 1 / 60) video.currentTime = targetTime;
 };
 
-subject.pause();
-subject.addEventListener('loadeddata', () => {
-  subject.currentTime = 0;
-  subject.pause();
-  subject.classList.add('ready');
-  measureSubjectRange();
-  queueSubjectScrub();
-}, { once: true });
-subject.addEventListener('error', () => subject.classList.remove('ready'));
-if (subject.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) subject.classList.add('ready');
-measureSubjectRange();
-window.addEventListener('scroll', queueSubjectScrub, { passive: true });
-window.addEventListener('resize', () => {
-  measureSubjectRange();
-  queueSubjectScrub();
+const updateFilmsForScroll = () => {
+  filmFrame = 0;
+  const pageProgress = clampProgress(window.scrollY / pageScrollRange);
+  const fadeProgress = smoothCrossfade((pageProgress - 0.48) / 0.04);
+
+  headFilm.style.opacity = String(1 - fadeProgress);
+  panFilm.style.opacity = String(fadeProgress);
+  seekFilm(headFilm, pageProgress / 0.5);
+  seekFilm(panFilm, (pageProgress - 0.5) / 0.5);
+};
+
+const queueFilmUpdate = () => {
+  if (!filmFrame) filmFrame = requestAnimationFrame(updateFilmsForScroll);
+};
+
+[headFilm, panFilm].forEach((video) => {
+  video.pause();
+  video.addEventListener('loadedmetadata', queueFilmUpdate, { once: true });
+  video.addEventListener('error', queueFilmUpdate);
 });
-queueSubjectScrub();
+
+measurePageScroll();
+window.addEventListener('scroll', queueFilmUpdate, { passive: true });
+window.addEventListener('resize', () => {
+  measurePageScroll();
+  queueFilmUpdate();
+});
+document.fonts?.ready.then(() => {
+  measurePageScroll();
+  queueFilmUpdate();
+});
+queueFilmUpdate();
