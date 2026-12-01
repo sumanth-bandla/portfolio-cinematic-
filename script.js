@@ -33,6 +33,7 @@ const projectDetails = {
 };
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+document.documentElement.classList.add('js');
 
 const contactForm = document.querySelector('#contact-form');
 const contactFormStatus = document.querySelector('#contact-form-status');
@@ -93,6 +94,41 @@ mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click',
   mobileNav.classList.remove('open');
 }));
 
+const sectionNavigation = [...document.querySelectorAll('.desktop-nav a, .mobile-nav a, .header-cta')];
+const navigationSections = sectionNavigation
+  .map((link) => document.querySelector(link.hash))
+  .filter(Boolean);
+const setActiveSection = (sectionId) => {
+  sectionNavigation.forEach((link) => {
+    if (link.hash === `#${sectionId}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+};
+if ('IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    const active = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (active) setActiveSection(active.target.id);
+  }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.15, 0.4, 0.7] });
+  navigationSections.forEach((section) => sectionObserver.observe(section));
+}
+
+const revealItems = document.querySelectorAll('.reveal');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reducedMotion || !('IntersectionObserver' in window)) {
+  revealItems.forEach((item) => item.classList.add('visible'));
+} else {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  revealItems.forEach((item) => revealObserver.observe(item));
+}
+
 const dialog = document.querySelector('.project-dialog');
 const closeDialog = () => {
   dialog.close();
@@ -133,6 +169,7 @@ dialog.addEventListener('close', () => document.body.classList.remove('dialog-op
 
 const headFilm = document.querySelector('.scroll-film-head');
 const panFilm = document.querySelector('.scroll-film-pan');
+const scrollProgress = document.querySelector('.scroll-progress');
 let pageScrollRange = 1;
 let filmFrame = 0;
 
@@ -157,6 +194,10 @@ const updateFilmsForScroll = () => {
   const pageProgress = clampProgress(window.scrollY / pageScrollRange);
   const fadeProgress = smoothCrossfade((pageProgress - 0.48) / 0.04);
 
+  if (scrollProgress) {
+    scrollProgress.style.setProperty('--scroll-progress', `${pageProgress * 100}%`);
+    scrollProgress.setAttribute('aria-valuenow', String(Math.round(pageProgress * 100)));
+  }
   headFilm.style.opacity = String(1 - fadeProgress);
   panFilm.style.opacity = String(fadeProgress);
   seekFilm(headFilm, pageProgress / 0.5);
