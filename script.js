@@ -2,7 +2,7 @@ const projectDetails = {
   aegis: {
     kicker: '01 — AI / DATA INVESTIGATION',
     title: 'AEGIS X',
-    description: 'An open AI data-investigation agent project. Gemini 2.5 Flash and Google AI Studio are listed in the project brief. CSV and GitHub Raw inputs, evidence IDs and fingerprints, and investigation scoring are described as planned directions; this portfolio does not claim that each feature is live.',
+    description: 'Calculate with Code. Explain with AI. Verify with Evidence. An open AI data-investigation agent project. Gemini 2.5 Flash and Google AI Studio are listed in the project brief. CSV and GitHub Raw inputs, evidence IDs and fingerprints, and investigation scoring are described as planned directions; this portfolio does not claim that each feature is live.',
     tags: ['Gemini 2.5 Flash', 'Google AI Studio', 'Planned features'],
     link: 'https://aegis-x-iota.vercel.app/',
   },
