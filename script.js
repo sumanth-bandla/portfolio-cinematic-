@@ -19,15 +19,6 @@ const projectDetails = {
   },
 };
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add('visible');
-    observer.unobserve(entry.target);
-  });
-}, { threshold: 0.13 });
-
-document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 const menuButton = document.querySelector('.menu-toggle');
@@ -79,12 +70,41 @@ dialog.addEventListener('click', (event) => {
 });
 dialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
 
-const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelectorAll('.portrait-motion, .journey-photo video').forEach((video) => {
-  video.addEventListener('canplay', () => video.classList.add('ready'), { once: true });
-  video.addEventListener('error', () => video.classList.remove('ready'));
-  if (motionPreference.matches) {
-    video.removeAttribute('autoplay');
-    video.pause();
-  }
+const subject = document.querySelector('.portrait-motion');
+let subjectScrollEnd = 1;
+let scrubFrame = 0;
+
+const measureSubjectRange = () => {
+  subjectScrollEnd = Math.max(1, window.scrollY + subject.getBoundingClientRect().bottom);
+};
+
+const scrubSubject = () => {
+  scrubFrame = 0;
+  if (subject.readyState < HTMLMediaElement.HAVE_METADATA || !Number.isFinite(subject.duration)) return;
+
+  const progress = Math.max(0, Math.min(window.scrollY / subjectScrollEnd, 1));
+  const targetTime = progress * subject.duration;
+  if (Math.abs(subject.currentTime - targetTime) > 1 / 60) subject.currentTime = targetTime;
+};
+
+const queueSubjectScrub = () => {
+  if (!scrubFrame) scrubFrame = requestAnimationFrame(scrubSubject);
+};
+
+subject.pause();
+subject.addEventListener('loadeddata', () => {
+  subject.currentTime = 0;
+  subject.pause();
+  subject.classList.add('ready');
+  measureSubjectRange();
+  queueSubjectScrub();
+}, { once: true });
+subject.addEventListener('error', () => subject.classList.remove('ready'));
+if (subject.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) subject.classList.add('ready');
+measureSubjectRange();
+window.addEventListener('scroll', queueSubjectScrub, { passive: true });
+window.addEventListener('resize', () => {
+  measureSubjectRange();
+  queueSubjectScrub();
 });
+queueSubjectScrub();
